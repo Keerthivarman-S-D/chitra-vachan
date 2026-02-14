@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'chitra-vachan-api'
+    static_configs:
+      - targets: ['api:8000']
+    metrics_path: '/metrics'
+
+  - job_name: 'chitra-vachan-orchestrator'
+    static_configs:
+      - targets: ['orchestrator:8001']
+    metrics_path: '/metrics'
+
+  - job_name: 'chitra-vachan-serving'
+    static_configs:
+      - targets: ['serving:8002']
+    metrics_path: '/metrics'
+
+  - job_name: 'chitra-vachan-nodes'
+    static_configs:
+      - targets: ['node-1:8003', 'node-2:8004']
+    metrics_path: '/metrics'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
